@@ -1,0 +1,42 @@
+<!doctype html><html lang="en" dir="ltr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>SIDQ – UAE Digital Trust Platform</title><link rel="stylesheet" href="styles.css"></head><body>
+<header><a class="logo" href="#scan"><b>ص</b>SIDQ</a><nav id="nav"></nav><button class="ghost" id="lg">العربية</button></header>
+<main>
+<section class="view" id="v-style" hidden><div class="w">
+<p class="tg">SIDQ · WhatsApp Style Guard</p>
+<h1>Does this message sound like your contact?</h1>
+<p class="note">Build a local writing-style baseline from a person's messages with their permission, then check whether a new message differs. A difference does not prove impersonation.</p>
+<div class="card"><h2>1 · Learn a contact's writing style</h2>
+<label for="style-file">Import WhatsApp “Export Chat” text file (.txt, no media)</label>
+<input type="file" id="style-file" accept=".txt,text/plain">
+<label for="style-sender">Choose whose messages to learn</label><select id="style-sender" disabled><option value="">Select a contact after importing a chat</option></select>
+<p class="note">Or paste only that person's past messages below, one message per line (12 minimum; 30–100 recommended). Do not include the other person's replies.</p>
+<textarea id="style-history" rows="8" placeholder="brooo where u 😂&#10;hahaha okayyy&#10;...one message per line"></textarea>
+<label class="chk"><input type="checkbox" id="style-consent"><span>I have permission to analyze these messages. I understand the data is processed locally by SIDQ and Ollama.</span></label>
+<p class="err" id="style-error" role="status"></p>
+<div class="row"><button class="btn" id="style-build">Build communication profile</button><button class="btn g2" id="style-demo">Load fictional demo</button><button class="btn g2" id="style-clear">Clear session</button></div>
+<div id="style-profile-result" aria-live="polite"></div></div>
+<div class="card"><h2>2 · Check a suspicious message</h2>
+<textarea id="style-new" rows="4" placeholder="I'm in serious trouble. Send AED 2000 immediately. Don't call me."></textarea>
+<button class="btn" id="style-compare">Check message against profile</button>
+<div id="style-compare-result" aria-live="polite"></div></div>
+<p class="note">Prototype limitations: no automatic WhatsApp monitoring, no actual sender authentication, and stickers omitted by WhatsApp text export cannot be learned. No chat history or profile is saved to a database; refreshing the page clears the in-memory profile.</p>
+</div></section>
+<section class="view" id="v-scan">
+<div class="hero"><div class="w"><p class="tg" data-t="tag"></p><h1 data-t="hero"></h1><p class="sub" data-t="sub"></p><div class="row"><button class="btn" id="c1" data-t="cta1"></button><button class="btn g2" id="c2" data-t="cta2"></button></div></div></div>
+<div class="w"><div class="card" id="scanner"><div class="tabs" id="tabs"></div>
+<div id="p-url"><input id="in-url" dir="ltr" data-p="phu"></div>
+<div id="p-msg" hidden><textarea id="in-msg" rows="5" data-p="phm"></textarea></div>
+<div id="p-img" hidden><label class="drop" id="drop"><input type="file" id="file" accept="image/png,image/jpeg,image/webp" hidden><span data-t="drop"></span></label><img id="pv" hidden alt=""><textarea id="in-ocr" rows="3" data-p="pho"></textarea></div>
+<p class="note" data-t="priv"></p><label class="chk"><input type="checkbox" id="consent"><span data-t="consent"></span></label>
+<p class="err" id="err"></p><div class="row"><button class="btn" id="go" data-t="go"></button></div>
+<div><span class="note" data-t="demo"></span><span id="demos"></span></div></div>
+<div id="out"></div>
+<h2 id="how" data-t="h_how"></h2><div class="grid" id="layers"></div><p class="note" data-t="why"></p>
+<h2 data-t="h_faq"></h2><div id="faq"></div></div></section>
+<section class="view" id="v-verify" hidden><div class="w"><h2 data-t="n_verify"></h2><p class="note" data-t="vinfo"></p><div class="card"><input id="vn" data-p="phn"><input id="vw" dir="ltr" data-p="phw"><select id="vt"></select><button class="btn" id="vb" data-t="vgo"></button></div><div id="vo"></div></div></section>
+<section class="view" id="v-after" hidden><div class="w"><h2 data-t="h_after"></h2><div class="card" id="aq"></div><div id="ap"></div></div></section>
+<section class="view" id="v-report" hidden><div class="w"><h2 data-t="n_report"></h2><p class="note" data-t="rnote"></p><div class="grid" id="rd"></div></div></section>
+<section class="view" id="v-learn" hidden><div class="w"><h2 data-t="n_learn"></h2><div id="gd"></div><h2 data-t="h_quiz"></h2><div id="qz"></div></div></section>
+</main>
+<footer data-t="disc"></footer>
+<script src="app.js"></script></body></html>

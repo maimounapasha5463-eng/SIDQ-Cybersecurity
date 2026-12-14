@@ -1,0 +1,22 @@
+SIDQ: ADD LOCAL OLLAMA AI TO EXISTING WEBSITE
+
+1. BACK UP your existing sidq folder (the folder containing server.js).
+2. Extract the contents of SIDQ_OLLAMA_INTERFACE_PATCH.zip INTO that sidq folder.
+   Windows should ask whether to replace app.js, server.js, and styles.css.
+   Choose Replace. Other files and your existing ai-backend/.venv remain untouched.
+3. Double-click ai-backend\START_AI.cmd. Leave the window open.
+   It should say: SIDQ Ollama AI server running on http://127.0.0.1:8765
+4. Double-click START_SIDQ.cmd. Leave that window open.
+   If Node.js is not installed, get Node.js 18+ from https://nodejs.org.
+5. In Chrome open http://localhost:3000 (NOT file:///index.html).
+6. Click Message, paste a suspicious message, check the consent box, click Analyze Now.
+   Scroll to the bottom of the report to see "Local Ollama AI analysis (Llama 3.2)".
+
+NOTES:
+- Python + LangChain + Ollama must be installed in ai-backend/.venv.
+- Llama 3.2 must already be downloaded: ollama pull llama3.2
+- The new AI service runs locally. No WhatsApp auto-monitoring is included.
+- An uploaded screenshot is still NOT transcribed by real OCR. The existing field is simulated/manual.
+- The AI assessment is a warning, not verification of sender identity or proof of a scam.
+- The existing Weka model may still say unavailable if you have not trained it.
+- If the AI box says unavailable, check the START_AI.cmd window for error messages.

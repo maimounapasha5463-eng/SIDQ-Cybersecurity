@@ -1,0 +1,29 @@
+SIDQ — Style Guard usability fix
+================================
+WHAT CHANGED
+- A WhatsApp .txt import now automatically selects the participant with the most messages and fills the past-messages box. Check the displayed name; you can select another participant.
+- Importing a new file, switching contact, loading demo data, or changing past messages clears any previous profile and result. SIDQ will not reuse a demo profile for another contact.
+- Profile summary clearly displays whom it was built from and the number of messages.
+- Result appears as an immediate, color-coded visual: HIGH CONCERN / CAUTION / NO MAJOR WARNING FOUND, with a suggested action. Detailed evidence is collapsible.
+- The style deviation number uses more profile-dependent weights. It is NOT a probability of impersonation and may still match across different profiles.
+
+INSTALL (Windows)
+1. Close the browser tab and stop START_AI.cmd / START_SIDQ.cmd using Ctrl+C in each CMD window.
+2. Make a backup copy of your existing Documents\sidq folder.
+3. Extract this ZIP and copy its three paths into your Documents\sidq folder, allowing Windows to replace matching files:
+   app.js
+   styles.css
+   ai-backend\style_engine.py
+   Keep your ai-backend\.venv folder; do not delete it.
+4. Run ai-backend\START_AI.cmd and START_SIDQ.cmd again.
+5. Visit http://localhost:3000/#style and press Ctrl+Shift+R.
+
+USE
+1. Click 'Choose File' and select a WhatsApp .txt export (not a ZIP, max 2 MB). The most frequent sender is automatically selected. Change the contact in the dropdown if necessary.
+2. Verify that the person's own messages fill the big text box; tick consent if you have permission.
+3. Click Build communication profile. Confirm the new profile shows the correct contact and message count.
+4. Paste a suspicious message in Step 2, then click Check message against profile.
+5. Read the large verdict first and expand 'View full analysis and AI explanation' if you want the details.
+
+NOTE
+This is a hackathon prototype, not sender authentication or a validated fraud classifier. Text exports omit most sticker and media details; this prototype does not automatically read WhatsApp. No chat data or profile is saved to a database by these changes.
